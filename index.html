@@ -35,6 +35,18 @@ footer h3{margin:0;color:var(--gold);font:400 2.4rem/1.3 "HakuScript",cursive}
 small{display:block;margin-top:14px}
 @media(prefers-reduced-motion:reduce){.shake{animation:none}}
 </style>
+<script>
+if (location.hostname === "hakukingdom.github.io") {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", "G-60RGC95PRP", { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const t = document.createElement("script");
+  t.async = true;
+  t.src = "https://www.googletagmanager.com/gtag/js?id=G-60RGC95PRP";
+  document.head.appendChild(t);
+}
+</script>
 </head>
 <body>
 <main>
@@ -64,6 +76,7 @@ small{display:block;margin-top:14px}
     <p>俺様ハク様の王国じゃ。<br>数秘術の鑑定や動画もあるぞ。</p>
     <a class="link" href="https://linktr.ee/hakukingdom" target="_blank" rel="noopener">HAKU KINGDOMを見る</a>
     <small>おみくじはお楽しみ用の演出です。</small>
+    <small>アクセス解析にGoogle Analyticsを使用し、Cookieで利用状況を収集します。氏名やメールアドレスは送りません。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの扱い</a></small>
   </footer>
 </main>
 <script>// [運勢, 出やすさ(合計100), 一言]
@@ -93,6 +106,7 @@ $("draw").onclick = () => {
   document.querySelector(".haku").classList.add("shake");
   setTimeout(() => {
     current = pick();
+    if (window.gtag) gtag("event", "omikuji_draw", { fortune: current.luck });
     document.querySelector(".haku").classList.remove("shake");
     b.disabled = false;
     b.textContent = "おみくじを引く";
